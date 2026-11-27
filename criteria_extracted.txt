@@ -1,0 +1,94 @@
+===== PAGE 1 =====
+Borg El Arab Technological University 
+Faculty of Industrial Technology and Energy 
+Information Technology Department – Second Level 
+Linux – Course Project 
+Course Instructor: Dr. Eman Shawky 
+1. Project Overview 
+Project Title: Linux Company Environment Setup and Administration 
+Your team will act as the IT department of a newly established company named TechNova 
+Solutions. The company uses Ubuntu Linux to manage its employees, departments, files, and 
+system resources. 
+Your task is to configure and manage the company's working environment using Linux 
+commands. 
+Each team must consist of no more than 5 students. 
+2. Project Requirements 
+A. User and Group Management 
+• Create user accounts for company employees. 
+• Create groups representing departments such as IT, HR, Finance, and Marketing. 
+• Assign users to the appropriate groups. 
+• Demonstrate user and group management commands. 
+B. File and Directory Management 
+• Create a directory structure representing the company's departments. 
+• Create and manage files within the appropriate directories. 
+• Practice copying, moving, renaming, and deleting files. 
+C. Permissions and Access Control 
+• Set file and directory permissions using chmod. 
+• Assign ownership using chown and chgrp. 
+• Configure access permissions according to employee roles. 
+
+===== PAGE 2 =====
+• Test permissions using different employee accounts. 
+D. File Searching and Backup 
+• Search for files using find. 
+• Search for text within files using grep. 
+• Create backup copies of important company files. 
+• Organize and compress backup files when appropriate. 
+E. System Monitoring 
+• Display system information and logged-in users. 
+• Monitor running processes. 
+• Check disk space and directory usage. 
+• Use appropriate Linux commands to inspect system resources. 
+3. Practical Challenges 
+Each team must demonstrate solutions to practical scenarios, such as: 
+• Creating an account for a new employee and assigning the correct permissions. 
+• Preventing unauthorized access to confidential departmental files. 
+• Locating a misplaced file and restoring it to the correct directory. 
+• Creating a backup of the Finance Department's files. 
+• Identifying directories that consume significant disk space. 
+4. Project Deliverables 
+Each team must submit: 
+• A configured Ubuntu Linux environment. 
+• The required user accounts, groups, directories, and permissions. 
+• A document listing the commands used and explaining their purposes. 
+• Screenshots demonstrating implementation and testing. 
+• A brief report describing the completed tasks and their results. 
+ 
+===== PAGE 3 =====
+5. Project Grade and Bonus Marks 
+• Main Project: 20 marks. 
+• Bonus – Bash Automation Script: 5 additional marks. 
+To earn the bonus, students must develop a functional Bash script that automates tasks related 
+to setting up the company's Linux environment, such as: 
+• Creating users and groups. 
+• Creating departmental directories and essential files. 
+• Configuring appropriate permissions. 
+• Creating backups of company files. 
+The script must execute successfully, and students must explain the code and demonstrate its 
+operation during the project discussion. 
+Total possible marks: 25, including bonus marks. 
+6. Project Discussion and Assessment 
+Students will be assessed individually based on their ability to: 
+• Explain and execute Linux commands correctly. 
+• Demonstrate user and group management. 
+• Configure and test file permissions. 
+• Manage files, search for information, and create backups. 
+• Monitor system resources and troubleshoot problems. 
+• Explain their implementation and perform practical modifications during the discussion. 
+AI Usage Policy: Students may use AI tools for assistance but must understand the commands 
+and scripts they submit and demonstrate their ability to execute, explain, and modify them 
+independently. 
+7. Important Notes 
+• The project must be implemented practically using Ubuntu Linux. 
+• Students may use VirtualBox or another suitable Linux training environment. 
+• All commands must be tested, and their results must be demonstrated. 
+===== PAGE 4 =====
+• Avoid modifying critical system files or permissions unnecessarily. 
+• Each team member must participate and be prepared for individual questions during the 
+discussion. 
+ 
+Course: Linux 
+Department: Information Technology 
+Level: Second Level 
+Instructor: Dr. Eman Shawky 
+ 
