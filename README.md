@@ -1,65 +1,128 @@
-# TechNova Solutions - Linux Course Project
+# TechNova Solutions – Linux Company Setup
 
-**Course:** Linux (Second Level) – Information Technology Department  
-**Instructor:** Dr. Eman Shawky  
-**University:** Borg El Arab Technological University  
+## Project Overview
 
-## Project
-Set up and administer a Linux company environment for **TechNova Solutions** on
-Ubuntu Linux. Includes users/groups, directories, permissions, file search,
-backups, system monitoring, plus a bonus Bash automation script.
+This project automates the basic setup and administration of a Linux company environment using a Bash script.
 
-## Files in this folder
+The scenario is based on **TechNova Solutions**, a fictional company with four departments: IT, HR, Finance, and Marketing.
 
-| File | Purpose |
-|------|---------|
-| `setup_technova.sh` | Bonus Bash script that automates the whole setup (users, groups, dirs, permissions, backups) |
-| `commands.md` | Reference of every Linux command used, grouped by project requirement, with explanations |
-| `report.md` | Brief report describing completed tasks and results |
-| `criteria.pdf` | Original project criteria |
-| `criteria_extracted.txt` | Plain-text extraction of criteria.pdf |
+The script automates user and group creation, department directory setup, file creation, permissions management, and backup creation.
 
-## How to run (on Ubuntu Linux)
+## Requirements
 
-1. Copy this folder into your Ubuntu VM (e.g. via shared folder, USB, or Git).
-2. Open a terminal in the folder.
-3. Make the script executable and run it as root:
+- Ubuntu Linux
+- A terminal
+- Administrator privileges (`sudo`)
+- Bash shell
+
+## Departments and Employees
+
+| Department | Employee Username |
+|---|---|
+| IT | `ahmed_it` |
+| HR | `sara_hr` |
+| Finance | `omar_finance` |
+| Marketing | `nour_marketing` |
+
+Each department has a corresponding Linux group.
+
+## Features
+
+- **User Management:** Creates employee accounts for the four departments.
+- **Group Management:** Creates department groups and assigns employees to their respective groups.
+- **Directory Management:** Creates a company directory with separate department folders.
+- **File Management:** Generates an information file for each department.
+- **Permissions Management:** Applies directory and file permissions to control access.
+- **Backup Management:** Creates a Finance department backup using `tar`.
+
+## Installation and Execution
+
+### 1. Download the project
+
+Clone the repository or download the project files from GitHub.
+
+### 2. Open the terminal
+
+Navigate to the directory containing `LINUX_project.sh`.
+
+### 3. Run the script
 
 ```bash
-chmod +x setup_technova.sh
-sudo ./setup_technova.sh
+sudo bash LINUX_project.sh
 ```
 
-4. The script will:
-   - Create groups: `dept_it`, `dept_hr`, `dept_finance`, `dept_marketing`
-   - Create users: alice, bob (IT); carol (HR); dave, eve (Finance); frank, grace (Marketing)
-   - Create `/opt/technova/{IT,HR,Finance,Marketing,shared,backups}`
-   - Create company files in each department
-   - Set permissions (770 dept folders, 640 confidential files, 775 shared)
-   - Create compressed backups under `/var/backups/technova/`
-   - Log everything to `/var/log/technova_setup_<timestamp>.log`
+The script requires administrator privileges because it creates system users, groups, and directories.
 
-5. Test permissions by switching to an employee account:
+### 4. Set employee passwords
+
+After the script finishes, configure passwords for the employee accounts:
 
 ```bash
-su - alice
-cat /opt/technova/IT/network_config.txt     # OK
-cat /opt/technova/HR/employee_records.txt   # Permission denied (expected)
-exit
+sudo passwd ahmed_it
+sudo passwd sara_hr
+sudo passwd omar_finance
+sudo passwd nour_marketing
 ```
 
-## Requirements covered
+## Directory Structure
 
-- **A.** User and Group Management
-- **B.** File and Directory Management
-- **C.** Permissions and Access Control (chmod/chown/chgrp)
-- **D.** File Searching and Backup (find/grep/tar)
-- **E.** System Monitoring
-- **Bonus.** Bash Automation Script (+5 marks)
+The script creates the following structure:
 
-## Notes
+```text
+/company/
+├── IT/
+│   └── IT_Info.txt
+├── HR/
+│   └── HR_Info.txt
+├── Finance/
+│   └── Finance_Info.txt
+├── Marketing/
+│   └── Marketing_Info.txt
+└── Backups/
+    └── Finance_Backup.tar
+```
 
-- All administrative commands require root (`sudo`).
-- Do not modify critical system files unnecessarily (per project notes).
-- Each team member should be able to explain and execute the commands independently
-  (AI usage policy: understand what you submit).
+## Permissions
+
+The project uses Linux ownership and permission commands to control access.
+
+| Resource | Permission | Purpose |
+|---|---|---|
+| Department directories | `770` | Owner and group have full access |
+| Department information files | `660` | Owner and group can read and write |
+| Backup directory | `700` | Restricted to its owner |
+
+## Troubleshooting
+
+### `$'\r': command not found`
+
+This error can occur when the script is saved with Windows-style line endings (`CRLF`).
+
+To convert the file to Linux-style line endings (`LF`), run:
+
+```bash
+sed -i 's/\r$//' LINUX_project.sh
+```
+
+Then execute the script again:
+
+```bash
+sudo bash LINUX_project.sh
+```
+
+Alternatively, change the line-ending format to `LF` in VS Code before saving.
+
+## Technologies and Commands
+
+- Bash scripting
+- Linux user and group management
+- Linux file and directory management
+- Linux permissions and ownership
+- `mkdir`, `touch`, `echo`, `ls`
+- `useradd`, `groupadd`, `passwd`
+- `chmod`, `chown`, `chgrp`
+- `grep`, `tar`
+
+## Project Purpose
+
+This project demonstrates practical Linux system administration concepts through a simulated company environment. It combines the commands and techniques covered in the Linux course into one automated setup process.
