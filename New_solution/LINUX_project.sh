@@ -5,13 +5,11 @@ echo "================================"
 echo " TechNova Solutions Setup"
 echo "================================"
 
-# Check if the script is running as root
 if [ "$EUID" -ne 0 ]; then
     echo "Please run this script using sudo."
     exit 1
 fi
 
-# Create department groups
 echo "Creating department groups..."
 
 for group in IT HR Finance Marketing
@@ -24,7 +22,6 @@ do
     fi
 done
 
-# Create employee accounts
 echo "Creating employee accounts..."
 
 if grep -q "^ahmed_it:" /etc/passwd; then
@@ -51,7 +48,6 @@ else
     useradd -m -s /bin/bash -g Marketing nour_marketing
 fi
 
-# Create company directories
 echo "Creating company directories..."
 
 if [ ! -d /company ]; then
@@ -63,7 +59,6 @@ do
     mkdir -p "/company/$department"
 done
 
-# Create department files
 echo "Creating department files..."
 
 echo "IT Department Information" > /company/IT/IT_Info.txt
@@ -71,7 +66,6 @@ echo "HR Department Information" > /company/HR/HR_Info.txt
 echo "Finance Department Information" > /company/Finance/Finance_Info.txt
 echo "Marketing Department Information" > /company/Marketing/Marketing_Info.txt
 
-# Set directory ownership and permissions
 echo "Setting permissions..."
 
 for department in IT HR Finance Marketing
@@ -82,21 +76,18 @@ do
     chmod 660 "/company/$department"/*.txt
 done
 
-# Create backup directory
 echo "Creating backup directory..."
 
 if [ ! -d /company/Backups ]; then
     mkdir /company/Backups
 fi
 
-# Create Finance department backup
 echo "Creating Finance backup..."
 
 tar -cvf /company/Backups/Finance_Backup.tar /company/Finance
 
 chmod 700 /company/Backups
 
-# Display completion message
 echo "================================"
 echo " TechNova Setup Completed!"
 echo "================================"
